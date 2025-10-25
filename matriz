@@ -1,0 +1,46 @@
+import random
+
+def tiene_vocal(palabra):
+    for letra in palabra:
+        if letra in 'aeiou':
+            return True
+    return False
+
+def contar_vocales_divide_venceras(matriz):
+    n = len(matriz)
+    if n == 1:
+        return 1 if tiene_vocal(matriz[0][0]) else 0
+    
+    mitad = n // 2
+    sub1 = [fila[:mitad] for fila in matriz[:mitad]]
+    sub2 = [fila[mitad:] for fila in matriz[:mitad]]
+    sub3 = [fila[:mitad] for fila in matriz[mitad:]]
+    sub4 = [fila[mitad:] for fila in matriz[mitad:]]
+    
+    return (contar_vocales_divide_venceras(sub1) +
+            contar_vocales_divide_venceras(sub2) +
+            contar_vocales_divide_venceras(sub3) +
+            contar_vocales_divide_venceras(sub4))
+
+def palabra_azar():
+    return ''.join(chr(random.randint(97, 122)) for _ in range(4))
+
+def crear_matriz(n):
+    return [[palabra_azar() for _ in range(n)] for _ in range(n)]
+
+def mostrar_matriz(matriz):
+    for fila in matriz:
+        print(' '.join(fila))
+    print()
+
+def main():
+    print("=== Algoritmo Divide y Vencerás: Matriz de Palabras ===\n")
+    n = int(input("Ingrese el tamaño de la matriz (n x n): "))
+    matriz = crear_matriz(n)
+    print("\nMatriz generada:\n")
+    mostrar_matriz(matriz)
+    cantidad = contar_vocales_divide_venceras(matriz)
+    print(f"Cantidad de palabras con al menos una vocal: {cantidad}\n")
+
+if __name__ == "__main__":
+    main()
